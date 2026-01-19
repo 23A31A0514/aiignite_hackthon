@@ -1,8 +1,7 @@
 import streamlit as st
 import os
-import google.genai as genai
+from google import genai
 from google.genai import types
-
 
 # ---------------- CONFIG ----------------
 st.set_page_config(page_title="Campus Bot", page_icon="🎓")
@@ -85,4 +84,3 @@ if user_input:
                 response_box.markdown(full_response)
 
     st.session_state.chat.append(("assistant", full_response))
-
