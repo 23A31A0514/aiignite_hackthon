@@ -1,6 +1,6 @@
 import streamlit as st
 import os
-from google import genai
+import google.genai as genai
 from google.genai import types
 
 # ---------------- CONFIG ----------------
@@ -44,11 +44,9 @@ for role, msg in st.session_state.chat:
     with st.chat_message(role):
         st.write(msg)
 
-# User input
 user_input = st.chat_input("Type your campus question...")
 
 if user_input:
-    # Show user message
     st.session_state.chat.append(("user", user_input))
     with st.chat_message("user"):
         st.write(user_input)
